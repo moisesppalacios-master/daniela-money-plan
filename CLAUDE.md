@@ -12,8 +12,8 @@ A one-page personal budget website for Daniela, a young person with her first pa
 
 ## Rules when changing things
 - Never change the localStorage key or the shape of saved entries without converting old data, so her saved budget keeps loading.
-- After any change to `index.html`, bump the version name at the top of `sw.js` (e.g. `money-plan-v3` → `money-plan-v4`) so her phone picks up the update.
+- After any change to `index.html`, bump the version name at the top of `sw.js` (e.g. `money-plan-v4` → `money-plan-v5`) so her phone picks up the update.
 - Keep it one file and mobile-first: it must work at 375px wide on an iPhone.
-- Colours: a very pale pink look. Background `#fffafb`, accent `#fbd3de`, jars `#f8c4d2` / `#fbd9e2` / `#fdeaf0`, dark text `#4a1a2a`. Keep text dark enough to read on the pale pinks.
+- Colours: a soft light pink look. Background `#FFE9EF`, panels `#FFDDE6`, buttons and accent `#FFC2D1`, jars `#FFB3C6` / `#FFC9D6` / `#FFDDE6`, dark text `#4A1A2A`. Keep text dark enough to read on the pinks.
 - Keep the language friendly and simple; she is new to budgeting.
 - After changes, commit with a short message describing what changed and push to `main` so GitHub Pages updates.

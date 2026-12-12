@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daniela's money plan</title>
 <meta name="claude:search" content="A personal budget page for tracking money coming in and going out. Each paycheque is split into three jars: university savings, an emergency fund and spending money, drawn as glass jars that fill toward a goal. It has forms for money in, money out and moving money between jars, a monthly summary with spending by category, a history list and settings for the split and goals. Also known as a budget tracker, savings jar planner or paycheque splitter.">
-<meta name="theme-color" content="#ffe9ef">
+<meta name="theme-color" content="#f9e3e1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Money plan">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffe9ef,#2a1219);--ink:light-dark(#4a1a2a,#fff2f5);--mut:light-dark(#86566a,#ecc3cf);--rose:#ffc2d1;--btn:#4a1a2a;--panel:light-dark(#ffdde6,#351822);--field:light-dark(#ffffff,#41202b);--line:light-dark(#f2b8c8,#5e3442);--warn:light-dark(#b0201a,#ffc27a)}
+:root{color-scheme:light dark;--bg:light-dark(#f9e3e1,#2a1219);--ink:light-dark(#4a1a2a,#fff2f5);--mut:light-dark(#86566a,#ecc3cf);--rose:#e8b4b8;--btn:#4a1a2a;--panel:light-dark(#f3d1cf,#351822);--field:light-dark(#fffaf9,#41202b);--line:light-dark(#dcaeb0,#5e3442);--warn:light-dark(#b0201a,#ffc27a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{background:var(--bg);color:var(--ink)}
@@ -156,7 +156,7 @@ table{width:100%;border-collapse:collapse}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 th{font-weight:500;color:var(--mut);font-size:14px}
 td.amt{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
-.pos{color:light-dark(#b9506f,#fbd3de)}
+.pos{color:light-dark(#a8505a,#fbd3de)}
 .del{background:transparent;border:1px solid var(--line);color:var(--mut);font-weight:500;padding:0 12px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 18px;border-radius:12px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 30px #0008;max-width:calc(100% - 32px)}
 #toast button{background:var(--rose);color:var(--btn)}
@@ -211,7 +211,7 @@ footer{padding-top:8px;font-size:14px}
 
 <script>
 {
-const B=[{k:'uni',n:'University savings',c:'#ffb3c6'},{k:'emerg',n:'Emergency fund',c:'#ffc9d6'},{k:'spend',n:'Spending money',c:'#ffdde6'}];
+const B=[{k:'uni',n:'University savings',c:'#e3a5ab'},{k:'emerg',n:'Emergency fund',c:'#ebbcbf'},{k:'spend',n:'Spending money',c:'#f4d3d2'}];
 const KEYS=B.map(b=>b.k);
 const NAME=Object.fromEntries(B.map(b=>[b.k,b.n]));
 const COL=Object.fromEntries(B.map(b=>[b.k,b.c]));
@@ -304,11 +304,11 @@ function renderMonth(){
  const {tin,tout}=totals(rows),mx=Math.max(tin,tout);
  if(!rows.length){$('mIO').innerHTML='<div class="empty">Nothing logged for this time yet.</div>';$('mKept').textContent='';$('mCats').innerHTML='<div class="empty">Spending will show up here by category.</div>';}
  else{
-  $('mIO').innerHTML=bar('Money in',tin,mx,'#ffb3c6')+bar('Money out',tout,mx,'#ffc9d6');
+  $('mIO').innerHTML=bar('Money in',tin,mx,'#e3a5ab')+bar('Money out',tout,mx,'#ebbcbf');
   const d=tin-tout;$('mKept').textContent=(d>=0?'Kept ':'Spent more than came in: ')+money(Math.abs(d));
   const cats={};for(const e of rows)if(e.kind==='out')cats[e.cat]=(cats[e.cat]||0)+e.cents;
   const cs=Object.entries(cats).sort((a,b)=>b[1]-a[1]),cm=cs.length?cs[0][1]:0;
-  $('mCats').innerHTML=cs.length?cs.map(([c,v])=>bar(c,v,cm,'#ffc2d1')).join(''):'<div class="empty">No spending in this time. Nice.</div>';
+  $('mCats').innerHTML=cs.length?cs.map(([c,v])=>bar(c,v,cm,'#e8b4b8')).join(''):'<div class="empty">No spending in this time. Nice.</div>';
  }
  renderHist(rows,m);
 }
